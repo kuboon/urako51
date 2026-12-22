@@ -1,28 +1,65 @@
 {
+  "workspace": [
+    "./web/client",
+    "./web/server"
+  ],
   "tasks": {
-    "dev": "vite",
-    "build": "vite build",
-    "start": "deno serve -A _fresh/server.js",
-    "update": "deno run -A -r jsr:@fresh/update ."
+    "dev": "deno task --cwd web/server dev",
+    "serve": "deno task --cwd web/server serve",
+    "build": "deno task --cwd web/server build",
+    "test": "deno test -P",
+    "check": "deno task --cwd web/client check && deno task --cwd web/server check && deno lint && deno fmt --check"
   },
-  "lint": { "rules": { "tags": ["fresh", "recommended"] } },
-  "exclude": ["**/_fresh/*"],
-  "imports": {
-    "@fresh/plugin-vite": "jsr:@fresh/plugin-vite@^1.0.8",
-    "@tailwindcss/vite": "npm:@tailwindcss/vite@^4.1.17",
-    "daisyui": "npm:daisyui@^5.5.5",
-    "preact": "npm:preact@^10.27.2",
-    "@preact/signals": "npm:@preact/signals@^2.5.1",
-    "tailwindcss": "npm:tailwindcss@^4.1.17",
-    "fresh": "jsr:@fresh/core@^2.2.0",
-    "vite": "npm:vite@^7.2.4"
+  "permissions": {
+    "default": {
+      "read": true,
+      "env": true,
+      "net": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "import": true
+    }
   },
-  "compilerOptions": {
-    "jsx": "precompile",
-    "jsxImportSource": "preact",
-    "lib": ["dom", "dom.iterable", "esnext", "deno.unstable"]
+  "test": {
+    "permissions": "default"
   },
-  "unstable": ["kv"],
   "nodeModulesDir": "auto",
-  "deploy": { "org": "kuboon-tokyo", "app": "urako51" }
+  "minimumDependencyAge": {
+    "age": "P1D",
+    "exclude": [
+      "jsr:@kuboon/*",
+      "jsr:@remix-kbn/*",
+      "npm:@remix-run/*"
+    ]
+  },
+  "unstable": [
+    "bundle"
+  ],
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "@remix-run/component"
+  },
+  "imports": {
+    "@remix-kbn/assets-deno": "jsr:@remix-kbn/assets-deno@^0.9.0",
+    "@remix-kbn/ssg": "jsr:@remix-kbn/ssg@^0.13.0",
+    "@remix-run/component": "npm:@remix-run/component@^1.4.0",
+    "@remix-run/csp-middleware": "npm:@remix-run/csp-middleware@^1.0.2",
+    "@remix-run/fetch-router": "npm:@remix-run/fetch-router@^1.1.0",
+    "@remix-run/render-middleware": "npm:@remix-run/render-middleware@^1.1.2",
+    "@std/assert": "jsr:@std/assert@^1.0.19",
+    "canvaskit-wasm": "npm:canvaskit-wasm@^0.42.0"
+  },
+  "fmt": {
+    "exclude": [
+      "web/dist",
+      "node_modules"
+    ]
+  },
+  "lint": {
+    "exclude": [
+      "web/dist",
+      "node_modules"
+    ]
+  }
 }
