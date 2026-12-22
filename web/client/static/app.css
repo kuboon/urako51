@@ -1,0 +1,153 @@
+/*
+ * The site's design tokens and document-level defaults.
+ *
+ * Everything else on this site is a `css(...)` mixin from `@remix-run/component`, rendered into each
+ * page's <head>. Two things cannot be, and they are both here.
+ *
+ * The cascade order, first. Generated `css(...)` rules all land in the native `rmx` layer, and a
+ * mixin cannot choose its layer. So:
+ *
+ *   base  this file. Tokens, the box model, and the defaults for elements nobody styles by hand.
+ *   rmx   Remix's. Every mixin on this site.
+ *   app   the theme overrides below that have to beat a mixin on purpose.
+ *
+ * The token values, second. There are two themes, picked by the radio buttons in the footer:
+ * `nord` (the default, light) and `eva` (dark, Mincho, striped card). Switching is CSS only — the
+ * `:has()` rule below swaps the tokens while the `eva` radio is checked — so the page ships no
+ * JavaScript. `client/tokens.ts` is the TypeScript side, and holds the names rather than a second
+ * copy of the values.
+ */
+
+@layer base, rmx, app;
+
+/* The Mincho face the `eva` theme sets in. */
+@import url("https://fonts.googleapis.com/css2?family=BIZ+UDPMincho:wght@700&display=swap");
+
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /*
+     * A Japanese stack. The first two names cover Latin text, the next three cover 日本語, and the
+     * order is what decides which script each font draws: a browser walks the list per character,
+     * so Helvetica Neue and Arial — neither of which has kana — hand the Japanese on to Hiragino
+     * or Noto without ever being asked to fake it.
+     */
+    --font-sans:
+      "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+      "Noto Sans JP", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --radius-sm: 0.3rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+
+    /* The measure every band of the shell lines up to. */
+    --content-width: 48rem;
+
+    /* nord */
+    --bg: oklch(95.127% 0.007 260.731);
+    --bg-2: oklch(93.299% 0.01 261.788);
+    --bg-3: oklch(89.925% 0.016 262.749);
+    --fg: oklch(32.437% 0.022 264.182);
+    --muted: oklch(45.229% 0.035 264.131);
+    --accent: oklch(59.435% 0.077 254.027);
+    --on-accent: oklch(11.887% 0.015 254.027);
+    --border: oklch(89.925% 0.016 262.749);
+    --border-width: 1px;
+    --chat-icon: url("mikami.png");
+    /* The event card: a plain raised box here, a striped frame in eva. */
+    --card-frame: var(--bg);
+    --card-border: transparent;
+    --card-unit: 0px;
+    --card-corner: none;
+    --card-shadow:
+      0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  }
+
+  /* eva: picked by the footer's radio. */
+  :root:has(input[name="theme"][value="eva"]:checked) {
+    color-scheme: dark;
+    --font-sans: "BIZ UDPMincho", serif;
+    --radius-lg: 0;
+    --bg: oklch(0% 0 0);
+    --bg-2: oklch(14% 0.004 49.25);
+    --bg-3: oklch(21% 0.006 56.043);
+    --fg: oklch(100% 0 0);
+    --muted: oklch(70% 0.019 237.69);
+    --accent: oklch(57% 0.245 27.325);
+    --on-accent: oklch(100% 0 0);
+    --border: oklch(57% 0.245 27.325);
+    --border-width: 1.5px;
+    --chat-icon: url("mikami-dark.jpg");
+    --card-frame: repeating-linear-gradient(
+      -45deg,
+      var(--accent),
+      var(--accent) 10px,
+      var(--bg) 10px,
+      var(--bg) 20px
+    );
+    --card-border: var(--accent);
+    --card-unit: 2rem;
+    --card-corner: block;
+    --card-shadow: none;
+    font-weight: 700;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    /*
+     * `clip`, not `hidden`: it stops a full-bleed child from dragging a horizontal scrollbar
+     * behind the vertical one — `50vw` counts the scrollbar's width, the viewport does not —
+     * without making this a scroll container, so `position: sticky` inside still works and
+     * vertical scrolling is untouched.
+     */
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    /*
+     * `palt` — proportional alternate widths. Japanese fonts ship every glyph on the same square
+     * em, which leaves a visible hole after 、and around （）; this swaps in the proportional forms
+     * so a line of 日本語 sets evenly. It inherits, which is what the `code` rule below undoes.
+     */
+    font-feature-settings: "palt";
+    line-height: 1.6;
+    color: var(--fg);
+    background: var(--bg);
+  }
+
+  a {
+    color: var(--accent);
+  }
+
+  h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-top: 0;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--bg-2);
+    padding: 0.1rem 0.35rem;
+    border-radius: var(--radius-sm);
+  }
+
+  /*
+   * `palt` is inherited, and a proportional width is the one thing a monospaced font is not for —
+   * it would pull a code block's columns out of line. `normal` stops it at the boundary. `pre` is
+   * named as well as `code` because a read-out is sometimes a bare `<pre>`.
+   */
+  code,
+  kbd,
+  samp,
+  pre {
+    font-feature-settings: normal;
+  }
+}
