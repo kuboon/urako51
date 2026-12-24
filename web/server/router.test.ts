@@ -32,6 +32,13 @@ Deno.test("GET / lists every message, newest first", async () => {
   assertEquals(dates, [...dates].sort().reverse());
 });
 
+Deno.test("the chat avatars point at the static files under the deploy prefix", async () => {
+  const html = await (await router.fetch(new Request("http://x/"))).text();
+  assertStringIncludes(html, 'url("/static/mikami.png")');
+  assertStringIncludes(html, 'url("/static/mikami-dark.jpg")');
+  assert(!html.includes('url("mikami'), "relative avatar url");
+});
+
 Deno.test("there is no answers (CSV) page", async () => {
   const res = await router.fetch(new Request("http://x/answers"));
   assertEquals(res.status, 404);

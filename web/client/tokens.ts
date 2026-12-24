@@ -36,9 +36,6 @@ export const radius = {
 
 export const borderWidth = "var(--border-width)";
 
-/** The chat avatar, which changes with the theme. */
-export const chatIcon = "var(--chat-icon)";
-
 /** The event card's frame — see `app.css`. */
 export const card = {
   frame: "var(--card-frame)",
