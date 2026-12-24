@@ -3,7 +3,7 @@ import { css, type Handle } from "@remix-run/component";
 import data from "../data.ts";
 import { containerStyle, linkStyle } from "../theme.ts";
 import { base } from "../base.ts";
-import { borderWidth, card, chatIcon, color, radius } from "../tokens.ts";
+import { borderWidth, card, color, radius } from "../tokens.ts";
 
 export const title = data.title;
 export const description = data.description;
@@ -227,13 +227,23 @@ const chatStyle = css({
   alignItems: "end",
 });
 
+/**
+ * The poster's avatar, which changes with the theme.
+ *
+ * The URLs are written here with the deploy prefix rather than as tokens in `app.css`: a `url()`
+ * inside a custom property resolves against the stylesheet that *uses* it, and this mixin is a
+ * `<style>` in the page, so `url("mikami.png")` from `app.css` would load `/mikami.png` and 404.
+ */
 const avatarStyle = css({
   gridRow: "1 / span 2",
   width: "3rem",
   height: "3rem",
   borderRadius: "50%",
-  backgroundImage: chatIcon,
+  backgroundImage: `url("${base}/static/mikami.png")`,
   backgroundSize: "cover",
+  ':root:has(input[name="theme"][value="eva"]:checked) &': {
+    backgroundImage: `url("${base}/static/mikami-dark.jpg")`,
+  },
 });
 
 const chatHeaderStyle = css({ fontSize: "0.875rem", color: color.muted });

@@ -55,7 +55,6 @@
     --on-accent: oklch(11.887% 0.015 254.027);
     --border: oklch(89.925% 0.016 262.749);
     --border-width: 1px;
-    --chat-icon: url("mikami.png");
     /* The event card: a plain raised box here, a striped frame in eva. */
     --card-frame: var(--bg);
     --card-border: transparent;
@@ -79,7 +78,6 @@
     --on-accent: oklch(100% 0 0);
     --border: oklch(57% 0.245 27.325);
     --border-width: 1.5px;
-    --chat-icon: url("mikami-dark.jpg");
     --card-frame: repeating-linear-gradient(
       -45deg,
       var(--accent),
